@@ -19,6 +19,12 @@ h1{font-size:22px;margin-bottom:6px}
 .controls input{flex:1;min-width:180px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff}
 .chip{padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px;cursor:pointer}
 .chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.controls select{padding:9px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff;max-width:340px}
+.catslider-head{display:flex;align-items:center;gap:8px;margin:16px 0 8px}
+.catslider-head h3{font-size:15px;margin-right:auto}
+.sbtn{padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:13px;cursor:pointer}
+.catslider{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.catslider .card{flex:0 0 262px;scroll-snap-align:start}
 main{max-width:1200px;margin:0 auto}
 h2{font-size:17px;margin:20px 0 10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
@@ -49,6 +55,7 @@ footer{max-width:1200px;margin:24px auto 0;color:var(--mut);font-size:12px;line-
 </header>
 <div class="controls">
 <input id="q" type="search" placeholder="搜索品牌 / 款名 / 尺码…">
+<select id="catSel" aria-label="按分类筛选"></select>
 <button class="chip on" data-f="all">全部</button>
 <button class="chip" data-f="L1P">线1 · Poshmark</button>
 <button class="chip" data-f="L1D">线1 · Depop</button>
@@ -72,7 +79,7 @@ const DATA=[{date:"2026-12-01",items:[
 ]},{date:"2026-11-30",items:[
 {id:"P1",line:"L1P",ln:"线1 · Poshmark",brand:"Reformation",style:"Citron Dress 棕咖金提花背心 Mini（下摆皮草拼接、羊毛）",cat:"迷你裙",size:"US 4",cond:"New without tag（描述写明）",src:"$185（已售，原 $400）",srcUrl:"https://poshmark.com/listing/Reformation-Citron-Dress-Brown-Jacquard-Mini-Dress-with-Faux-Fur-Hem-0-2-4-6-8-6b0c4d0b9d0ab986db021c30",xy:"¥398",xyKind:"同款",xyUrl:"https://www.goofish.com/item?id=1091529461721",sug:"£95",img:"https://di2ponv0v5otw.cloudfront.net/posts/2026/10/23/6adbd7c37049a1f2018ad460/l_6adbd7df05ce57f689d24b16.jpg",flag:"⚠️ 售出 ≤7.5h（上架 11-29 16:04 UTC，ID 解码）；价比 0.323 理想；⚠️ 闲鱼货源照片为 6 码、称其他尺码可问卖家，下单前须确认 4 码有货；淘宝未登录·未验（搜索触发滑块，未碰）；主图 CDN 日期 2026-10-23，属 relist，核验以 ObjectId 上架时间为准",warn:1}
 ]}];
-let filter="all",query="";
+let filter="all",query="",catFilter="all";
 function esc(s){return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function card(it){
  const img=it.img?`<img loading="lazy" src="${it.img}" alt="${esc(it.brand)}">`:`<div class="noimg"><div>主图待补</div><div style="font-size:12px">点下方闲鱼链接看图</div></div>`;
@@ -89,23 +96,59 @@ function card(it){
  <div class="links">${srcLink}<a href="${it.xyUrl}" target="_blank" rel="noopener">闲鱼货源页</a></div>
  </div></div>`;
 }
+function buildCatOptions(){
+ const sel=document.getElementById("catSel");if(!sel)return;
+ const counts={};
+ DATA.forEach(d=>d.items.forEach(it=>{const c=it.cat||"未分类";counts[c]=(counts[c]||0)+1}));
+ const cats=Object.keys(counts).sort((a,b)=>counts[b]-counts[a]||a.localeCompare(b,"zh"));
+ const prev=catFilter;
+ sel.innerHTML='<option value="all">全部类别</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)} (${counts[c]})</option>`).join("");
+ if(prev!=="all"&&counts[prev]){sel.value=prev;catFilter=prev}else{sel.value="all";catFilter="all"}
+}
+function slideBy(id,dir){
+ const el=document.getElementById(id);if(!el)return;
+ const w=el.querySelector(".card");
+ const step=w?w.offsetWidth+12:274;
+ el.scrollBy({left:dir*step,behavior:"smooth"});
+}
 function render(){
+ buildCatOptions();
  const main=document.getElementById("main");main.innerHTML="";
- let total=0,withImg=0;
+ let total=0,withImg=0,slIdx=0;
  DATA.forEach(day=>{
-   const items=day.items.filter(it=>(filter==="all"||it.line===filter)&&(!query||it.dataset!==undefined||(it.brand+" "+it.style+" "+it.size+" "+it.id).toLowerCase().includes(query)));
+   const items=day.items.filter(it=>(filter==="all"||it.line===filter)&&(catFilter==="all"||it.cat===catFilter)&&(!query||it.dataset!==undefined||(it.brand+" "+it.style+" "+it.size+" "+it.id).toLowerCase().includes(query)));
    if(!items.length)return;
    const h=document.createElement("h2");h.textContent=day.date+" · "+items.length+" 款";main.appendChild(h);
-   const g=document.createElement("div");g.className="grid";g.innerHTML=items.map(card).join("");main.appendChild(g);
+   const groups=[];const byCat={};
+   items.forEach(it=>{const c=it.cat||"未分类";if(!byCat[c]){byCat[c]=[];groups.push(c)}byCat[c].push(it)});
+   groups.forEach(c=>{
+     const arr=byCat[c];
+     if(arr.length>=5){
+       const head=document.createElement("div");head.className="catslider-head";
+       const t=document.createElement("h3");t.textContent=c+" · "+arr.length+" 款";head.appendChild(t);
+       const prev=document.createElement("button");prev.className="sbtn";prev.type="button";prev.textContent="◀";
+       const next=document.createElement("button");next.className="sbtn";next.type="button";next.textContent="▶";
+       head.appendChild(prev);head.appendChild(next);
+       main.appendChild(head);
+       const sid="sl-"+(slIdx++);
+       const row=document.createElement("div");row.className="catslider";row.id=sid;row.innerHTML=arr.map(card).join("");
+       prev.addEventListener("click",()=>slideBy(sid,-1));
+       next.addEventListener("click",()=>slideBy(sid,1));
+       main.appendChild(row);
+     }else{
+       const g=document.createElement("div");g.className="grid";g.innerHTML=arr.map(card).join("");main.appendChild(g);
+     }
+   });
  });
  DATA.forEach(d=>d.items.forEach(it=>{total++;if(it.img)withImg++}));
  document.getElementById("tiles").innerHTML=
- `<div class="tile"><b>${total}</b><span>已选款（目标 40/天）</span></div>
+ `<div class="tile"><b>${total}</b><span>已选款（目标 70/天）</span></div>
   <div class="tile"><b>${withImg}</b><span>已带主图</span></div>
   <div class="tile"><b>${total-withImg}</b><span>主图待补（线2）</span></div>`;
 }
 document.getElementById("q").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();render()});
 document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{document.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));c.classList.add("on");filter=c.dataset.f;render()}));
+document.getElementById("catSel").addEventListener("change",e=>{catFilter=e.target.value;render()});
 render();
 </script>
 <section id="board" style="max-width:1100px;margin:30px auto;padding:0 12px">
