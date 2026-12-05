@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>超出看板：官方类目热度测试（新口径 v2）</title>
+<title>超出看板：官方类目热度测试（新口径 v3）</title>
 <style>
 :root{--bg:#F4F5F7;--ink:#111827;--mut:#6B7280;--card:#fff;--line:#E5E7EB;--hot:#DC2626;--warm:#D97706;--good:#16A34A;--cool:#2563EB}
 *{box-sizing:border-box}
@@ -50,142 +50,141 @@ a{color:#2563EB}
 <body>
 <div class="wrap">
 <header>
-<h1>超出看板：官方类目热度测试（新口径 v2）</h1>
-<p>2026-12-05 19:40–19:47 北京快照 · Vinted UK 官方类目 · 最新上架排序第 1 页 · 15 类全部重查 · 与主面板分开的独立测试记录</p>
-<p>方法已按 Rio 纠正重做：旧版（Relevance 前 10 最高收藏）作废并已替换。本页是类目 + 价位段 + 数据分析，不抓单链接。</p>
+<h1>超出看板：官方类目热度测试（新口径 v3）</h1>
+<p>2026-12-05 19:53–20:22 北京快照 · Vinted UK 官方类目 · 最新上架排序第 1 页 + 每类 12 件详情页抽样 · 15 类全部重查 · 与主面板分开的独立测试记录</p>
+<p>v3 已出，v2 数字与档位全部替换（v2 的原始收藏占比作废）。本页是类目 + 价位段 + 数据分析，不抓单链接。</p>
 </header>
 
-<div class="note" style="border-color:#DC2626;background:#FEF2F2">
-<h2>v3 年龄修正进行中（2026-12-05）</h2>
-<p>Rio 再纠正：要结合上架时间。新上架太多的类目，一整页都是刚更新的链接，收藏还没来得及攒，按收藏占比会把真热的判成冷；反过来最新上架是 2 天前的类目（太阳镜、腰带），收藏攒了 2 天多，占比会被高估。本页 v2 数字按原始收藏占比排，没有做年龄修正，正在按“同龄段比较”（分 &lt;1 小时 / 1–24 小时 / &gt;24 小时看有收藏占比）重查 15 类，结果回来后本页数字与档位全部替换，加哪些等 v3 出来再点。</p>
+<div class="note" style="border-color:#16A34A;background:#F0FDF4">
+<h2>v3 年龄修正已完成（2026-12-05）</h2>
+<p>按 Rio 第二次纠正重查：收藏随时间积累，刚上架整页看起来冷、2 天旧页看起来热。本次按“同龄段比较”——每类抽 12 件详情页，按上架年龄分 &lt;1 小时 / 1–24 小时 / &gt;24 小时三带比有收藏占比与平均收藏。档位大洗牌：<b>相机、耳机升热；上衣、牛仔裤、太阳镜降温弱；积木升温强</b>。新选项见下方“决定状态”，等 Rio 点。</p>
 </div>
 
 <div class="note">
-<h2>方法：新口径怎么量热度</h2>
+<h2>方法：v3 怎么量热度</h2>
 <ul>
-<li>每类开<b>最新上架排序第 1 页</b>（96 件；男运动鞋、圣诞树装饰 95 件），主指标 = <b>有收藏链接占比</b>（有收藏件数 / 扫描件数）；辅以收藏总量、分布（≥5 / ≥10 / ≥30 / ≥50）、有收藏商品收藏数中位 / 最高。</li>
-<li>价位段：拿有收藏商品的价格分布看，哪个价位带的有收藏链接最多，热就集中在哪。建议 DIG 价位段按领先段定，标“待定”。</li>
-<li>Showcase 卖家推广轮播已排除：那是收藏 30–61 的旧货 / 跨类目，计入会重蹈旧错。上衣、网球第 1 页无 Showcase。</li>
-<li>无售出数据（这些类目没有已售数据可查），不编。收藏数分钟级变动，单次快照，档位是方向性的。</li>
-<li>核验：15 类原始清单 536 条已逐条复算，件数 / 总量 / 中位 / 最高 / 分布 / 价域 / 价位带直方图 15/15 全过。3 处浏览器自报汇总与自家清单不符已按清单纠正：网球有收藏中位价 £17.25（自报 £14.75）、单肩包收藏总量 125（自报 126）、网球 &lt;£10 段 19 件（自报 20），均不影响排名 / 档位 / 价位段。</li>
+<li>每类开<b>最新上架排序第 1 页</b>（96 件；耳机 72 件），主指标仍是原始有收藏占比与收藏总量；再开第 1、8、16、24、32、40、48、56、64、72、84、96 位详情页（每类 12 件），按「Uploaded X ago」分 &lt;1 小时 / 1–24 小时 / &gt;24 小时三带比有收藏占比与平均收藏。</li>
+<li>目录 API 只试一次即失败（回传法文 404 页），全程网站 UI。Showcase 卖家推广轮播已排除。</li>
+<li>关键发现：<b>「最新上架」不是单调新旧</b>——bumped / 重新上架的旧商品混在新品之间，抽样年龄常呈双峰分布，这正是 v2 时间偏差的来源。整页 &lt;1 小时的类目：靠垫、积木、耳机；整页多半 &gt;24 小时的类目：上衣、牛仔裤。</li>
+<li>价位段沿用 v2（v3 未重算价位带直方图），建议 DIG 价位段标“待定”，DIG 出单为准。</li>
+<li>核验：15 类总量 / 件数 = 平均、分带抽样数加总（12 / 类）逐一重算；太阳镜 &gt;24 小时带 5 件原始值 46 / 0 / 0 / 9 / 10，合计 65、平均 13.0（中期摘要 55 / 11.0 已纠正）；网球、黑胶剔除错分类后的算术吻合。无售出数据，不编。收藏数分钟级变动，单次快照，档位是方向性的。</li>
 </ul>
 </div>
 
 <div class="find">
-<h2>关键结论</h2>
+<h2>关键结论（v3）</h2>
 <ul>
-<li><b>最热 3 类：上衣、网球、牛仔裤。</b>上衣占比第 2、总量第 1（534）、≥30 有 6 件、最高 87；网球占比第 1（58.3%）；牛仔裤 ≥5 有 19 件全场最多、有收藏中位 3.5 全场最高。</li>
-<li><b>旧“热 2”降级：</b>相机旧 293 → 新 50.0% / 184，最高仅 29（一卷 Instax 胶片 £8）；单肩包旧 208 → 新 39.6% / 125，最高仅 20。旧方法高估的正是这两类。</li>
-<li><b>热在低价：</b>最热 3 类的有收藏商品集中在 £10 以下（上衣 35/50、网球 19/56、牛仔裤 16/44）。挖的时候按价比和空运标准筛——上衣轻、牛仔裤偏重、网球拍偏长，释放时注意体积 / 重量。</li>
-<li><b>太阳镜 / 腰带新货流速慢：</b>最新上架是 2 天前（其余 13 类都在 12 分钟内），它们的占比量的是 2 天以上旧货的收藏积累，热度要打折。</li>
-<li><b>耳机旧故事不存在：</b>旧“122 孤峰 + Loop 耳塞簇”在新货里没有，新货 26.0% / 72，最高 20。</li>
-<li><b>价位段汇总：</b>&lt;£10 领先 6 类（上衣、网球、牛仔裤、抱枕、积木、圣诞树装饰）；£10–19.99 领先 3 类（太阳镜、耳机、黑胶）；£20–49.99 领先 2 类（相机、单肩包）；£50–99.99 领先 2 类（电动工具、男运动鞋）；并列 2 类（腰带、智能手表）。</li>
-<li>相机建议价位段从旧的 £50–300 改为 £20–150：新货有收藏的相机集中在 £20–50，£240–310 的复古数码是旧货故事。</li>
+<li><b>相机是唯一真热：</b>原始占比全场最高（60.4%），且 &lt;1 小时带 80%、平均 4.1——Polaroid 底片 24 分钟 14 收藏、迷你投影机 7 分钟 12 收藏；新货自己攒收藏，不是年龄假象。</li>
+<li><b>网球年龄结构最干净：</b>页面 6 分钟–18 小时单调递增，1–24 小时带 45.5%（样本最大 n=11），原始 55.2%（剔除错分类后 53.8%）。</li>
+<li><b>耳机被 v2 低估最多：</b>整页 &lt;40 分钟，&lt;1 小时带 40% 居次；旧“122 孤峰 + Loop 耳塞簇”故事在新货里不存在。</li>
+<li><b>v2 高估：</b>上衣（总量 534→241，鲸鱼件 87 / 76 / 59 离页）、牛仔裤（424→212，鲸鱼件 85 / 59 离页）、太阳镜（&gt;24 小时带平均 13.0 是旧货攒的）、单肩包（旧货驱动）。两次扫描仅隔约半小时，摆动说明中午时段第 1 页成分换得快。</li>
+<li><b>男运动鞋各带皆冷</b>（14.3% / 0% / 0%），是真正需求低，不是单纯太新。圣诞树装饰抽样因 429 不完整（仅 5 件，0 收藏）。黑胶原始占比从 v2 的 14.6% 跳到 39.6% 是旧件轮换，不是新货需求。</li>
+<li><b>腰带三带都暖</b>（40% / 33.3% / 50%），全场最均衡；积木整页 &lt;9 分钟、&lt;1 小时带 33.3%，原始 22.9% 是页面太新造成的低估。</li>
 </ul>
 </div>
 
 <div class="decide">
-<h2>决定状态：旧选项作废，等 Rio 点新选项</h2>
+<h2>决定状态：等 Rio 点新选项（v3 版）</h2>
 <ul>
-<li><b>A：只加 3 个热的</b>（上衣 + 网球 + 牛仔裤）</li>
-<li><b>B：加 3 热 + 5 温强</b>（太阳镜、电动工具、相机、腰带、智能手表）= 8 个</li>
-<li><b>C：除最冷 3 个</b>（圣诞树装饰、黑胶、男运动鞋）<b>外，12 个全加</b></li>
-<li>Designer：不加（Rio 2026-12-05 已定，品牌筛源、口径不同）。DIG 任务仍暂停，等选完类目后重写任务体再恢复。</li>
+<li><b>A：只加 3 个热的</b>（相机 + 网球 + 耳机）</li>
+<li><b>B：加 3 热 + 4 温强</b>（腰带、智能手表、电动工具、积木）= 7 个</li>
+<li><b>C：除最冷 3 个</b>（黑胶、圣诞树装饰、男运动鞋）<b>外，12 个全加</b></li>
+<li>Designer：不加（Rio 2026-12-05 已定，品牌筛源、口径不同）。DIG 任务仍暂停，等选完类目后重写任务体再恢复；分层挖小类规则（每类 10 条分 ≥3 个小类）届时一并折回。</li>
 </ul>
 </div>
 
-<div class="tier"><h2>热 · 3 类</h2><p>有收藏占比 ≥45% 且总量 ≥200 且深度好</p></div>
+<div class="tier"><h2>热 · 3 类</h2><p>同龄段比较胜出：新鲜带或 1–24 小时带最强</p></div>
 <div class="grid">
+<div class="card"><h3>相机</h3><div class="cat">Electronics &gt; Cameras &amp; accessories &gt; Cameras · /catalog/3060</div>
+<div class="share hot">60.4% <small>有收藏 58 / 96 · 原始占比全场最高</small></div>
+<div class="kv"><span>收藏总量</span><b>255</b><span>平均</span><b>2.66</b><span>年龄跨度</span><b>刚上架–约 1 小时</b><span>建议 DIG 价位段</span><b>£20–150（待定，v2）</b></div>
+<div class="band">&lt;1 小时：<b>8/10（80%），平均 4.1</b>；1–24 小时：2/2（100%），平均 1.5（n=2）；&gt;24 小时：无商品。</div>
+<p class="note2">Polaroid 底片 24 分钟 14 收藏、迷你投影机 7 分钟 12 收藏。<b>新货自己攒收藏，是真热而非年龄假象。</b></p></div>
 <div class="card"><h3>网球</h3><div class="cat">Sports &gt; Racket sports &gt; Tennis · /catalog/4477</div>
-<div class="share hot">58.3% <small>有收藏 56 / 96</small></div>
-<div class="kv"><span>收藏总量</span><b>216</b><span>收藏中位 / 最高</span><b>2 / 18</b><span>≥5 / ≥10 / ≥30</span><b>14 / 5 / 0</b><span>最新上架</span><b>a minute ago</b><span>有收藏价域</span><b>£1.50–£275</b><span>中位价</span><b>£17.25</b></div>
-<div class="band">领先价位带：<b>&lt;£10（19 件）</b>，其次 £50–99.99（13 件）。建议 DIG 价位段：<b>£5–100（待定）</b>——双区：&lt;£10 配件 + £50–100 球拍。</div>
-<p class="note2">最高 18（Tecnifibre 球包 £17.50）。页内混入少量非网球商品（Lego、温度计、Ninja 咖啡机），数字略带噪音；£275 那件可能是非网球商品。球拍偏长，释放注意体积。</p></div>
-<div class="card"><h3>上衣</h3><div class="cat">Women &gt; Clothing &gt; Tops &amp; t-shirts · /catalog/12</div>
-<div class="share hot">52.1% <small>有收藏 50 / 96</small></div>
-<div class="kv"><span>收藏总量</span><b>534（全场第 1）</b><span>收藏中位 / 最高</span><b>2.5 / 87</b><span>≥5 / ≥10 / ≥30</span><b>15 / 11 / 6</b><span>最新上架</span><b>12 min ago</b><span>有收藏价域</span><b>£1–£45.15</b><span>中位价</span><b>£5.70</b></div>
-<div class="band">领先价位带：<b>&lt;£10（35 件）</b>。建议 DIG 价位段：<b>£5–30（待定）</b>。</div>
-<p class="note2">最高 87（Miss Me £15.57）。总量、深度全场最好；热在低价，但上衣轻、可挖，靠价比筛。</p></div>
-<div class="card"><h3>牛仔裤</h3><div class="cat">Women &gt; Clothing &gt; Jeans · /catalog/183</div>
-<div class="share hot">45.8% <small>有收藏 44 / 96</small></div>
-<div class="kv"><span>收藏总量</span><b>424（全场第 2）</b><span>收藏中位 / 最高</span><b>3.5 / 85</b><span>≥5 / ≥10 / ≥30</span><b>19 / 11 / 3</b><span>最新上架</span><b>7 min ago</b><span>有收藏价域</span><b>£2–£65</b><span>中位价</span><b>£14.51</b></div>
-<div class="band">领先价位带：<b>&lt;£10（16 件）</b>。建议 DIG 价位段：<b>£5–65（待定）</b>。</div>
-<p class="note2">最高 85（Unique Vintage £50.60）。≥5 件数全场最多，中位 3.5 全场最高。偏重，释放注意重量。</p></div>
+<div class="share hot">55.2% <small>有收藏 53 / 96</small></div>
+<div class="kv"><span>收藏总量</span><b>216</b><span>平均</span><b>2.25</b><span>年龄跨度</span><b>6 分钟–18 小时（单调递增）</b><span>建议 DIG 价位段</span><b>£5–100（待定，v2）——双区</b></div>
+<div class="band">&lt;1 小时：0/1；1–24 小时：<b>5/11（45.5%），平均 0.82</b>；&gt;24 小时：无商品。</div>
+<p class="note2">剔除 3 件错分类（2×LEGO + Ninja 咖啡机，共 21 收藏）后 50/93、195。页尾在扫描与抽样之间 shifting（第 84 位 £10/1 收藏 → £5/2 收藏；第 96 位 £15/8 收藏 → £65/无收藏标示）。</p></div>
+<div class="card"><h3>耳机</h3><div class="cat">Electronics &gt; Audio &gt; Headphones &amp; earbuds · /catalog/3678</div>
+<div class="share hot">33.3% <small>有收藏 24 / 72 · 第 1 页仅 72 件常规商品</small></div>
+<div class="kv"><span>收藏总量</span><b>39</b><span>平均</span><b>0.54</b><span>年龄跨度</span><b>1–40 分钟（整页 &lt;1 小时）</b><span>建议 DIG 价位段</span><b>£10–100（待定，v2）</b></div>
+<div class="band">&lt;1 小时：<b>4/10（40%），平均 0.7</b>；其余两带无商品（第 84、96 位不在第 1 页）。</div>
+<p class="note2"><b>整页太新，v2 原始 26.0% 是低估。</b>旧“122 孤峰 + Loop 耳塞簇”在新货里不存在。</p></div>
 </div>
 
-<div class="tier"><h2>温强 · 5 类</h2><p>有收藏占比 44.8%–50.0%，总量 134–331</p></div>
+<div class="tier"><h2>温强 · 4 类</h2><p>新鲜带或 1–24 小时带稳健</p></div>
+<div class="grid">
+<div class="card"><h3>腰带</h3><div class="cat">Women &gt; Accessories &gt; Belts · /catalog/20</div>
+<div class="share warm">53.1% <small>有收藏 51 / 96</small></div>
+<div class="kv"><span>收藏总量</span><b>292</b><span>平均</span><b>3.04</b><span>年龄跨度</span><b>6 分钟–2 天</b><span>建议 DIG 价位段</span><b>£5–60（待定，v2）</b></div>
+<div class="band">&lt;1 小时：2/5（40%），平均 0.6；1–24 小时：1/3（33.3%），平均 0.33；&gt;24 小时：2/4（50%），平均 3.75。</div>
+<p class="note2"><b>三带都暖，全场最均衡。</b></p></div>
+<div class="card"><h3>智能手表</h3><div class="cat">Electronics &gt; Wearables &gt; Smartwatches · /catalog/3035</div>
+<div class="share warm">42.7% <small>有收藏 41 / 96</small></div>
+<div class="kv"><span>收藏总量</span><b>123</b><span>平均</span><b>1.28</b><span>年龄跨度</span><b>1 分钟–约 1 小时</b><span>建议 DIG 价位段</span><b>£10–200（待定，v2）——双峰</b></div>
+<div class="band">&lt;1 小时：2/7（28.6%），平均 0.43；1–24 小时：<b>2/5（40%），平均 0.6</b>；&gt;24 小时：无商品。</div>
+<p class="note2">最高 21（v2）。双峰分布：廉价表一簇，Apple / Garmin £50–100 一簇。</p></div>
+<div class="card"><h3>电动工具</h3><div class="cat">Home &gt; Tools &amp; DIY &gt; Power tools · /catalog/3875</div>
+<div class="share warm">49.0% <small>有收藏 47 / 96</small></div>
+<div class="kv"><span>收藏总量</span><b>175</b><span>平均</span><b>1.82</b><span>年龄跨度</span><b>6 分钟–14 小时（单调递增）</b><span>建议 DIG 价位段</span><b>£50–200（待定，v2）</b></div>
+<div class="band">&lt;1 小时：1/2（50%），平均 0.5；1–24 小时：<b>3/10（30%），平均 0.4</b>；&gt;24 小时：无商品。</div>
+<p class="note2">上架流速慢（单调递增），不是旧货堆积。DeWalt / Makita / Bosch 集中在 £50–100。</p></div>
+<div class="card"><h3>积木</h3><div class="cat">Kids &gt; Toys &gt; Blocks &amp; building toys · /catalog/1767</div>
+<div class="share warm">22.9% <small>有收藏 22 / 96</small></div>
+<div class="kv"><span>收藏总量</span><b>25</b><span>平均</span><b>0.26</b><span>年龄跨度</span><b>刚上架–9 分钟（整页 &lt;1 小时）</b><span>建议 DIG 价位段</span><b>£5–35（待定，v2）</b></div>
+<div class="band">&lt;1 小时：<b>4/12（33.3%），平均 0.5</b>；其余两带无商品。</div>
+<p class="note2"><b>页面太新，原始 22.9% 是低估。</b>大套装 / 人仔的热在旧货，新货最高仅 5（v2）。</p></div>
+</div>
+
+<div class="tier"><h2>温弱 · 5 类</h2><p>原始占比靠旧带撑着，或新鲜信号弱</p></div>
 <div class="grid">
 <div class="card"><h3>太阳镜</h3><div class="cat">Women &gt; Accessories &gt; Sunglasses · /catalog/26</div>
-<div class="share warm">50.0% <small>有收藏 48 / 96</small></div>
-<div class="kv"><span>收藏总量</span><b>331</b><span>收藏中位 / 最高</span><b>2 / 95</b><span>≥5 / ≥10 / ≥30</span><b>14 / 11 / 1</b><span>最新上架</span><b>2 days ago</b><span>有收藏价域</span><b>£1–£165</b><span>中位价</span><b>£20.00</b></div>
-<div class="band">领先价位带：<b>£10–19.99（13 件）</b>。建议 DIG 价位段：<b>£10–100（待定）</b>。</div>
-<p class="note2"><b>最新上架 2 天前，新货流速慢，热度打折。</b>最高 95（D&amp;G £46.71）。</p></div>
-<div class="card"><h3>电动工具</h3><div class="cat">Home &gt; Tools &amp; DIY &gt; Power tools · /catalog/3875</div>
-<div class="share warm">50.0% <small>有收藏 48 / 96</small></div>
-<div class="kv"><span>收藏总量</span><b>198</b><span>收藏中位 / 最高</span><b>2 / 21</b><span>≥5 / ≥10 / ≥30</span><b>11 / 8 / 0</b><span>最新上架</span><b>a minute ago</b><span>有收藏价域</span><b>£9–£190</b><span>中位价</span><b>£52.50</b></div>
-<div class="band">领先价位带：<b>£50–99.99（18 件）</b>。建议 DIG 价位段：<b>£50–200（待定）</b>。</div>
-<p class="note2">最高 21（Dexnoca 套装 £50）。DeWalt / Makita / Bosch 集中在 £50–100。</p></div>
-<div class="card"><h3>相机</h3><div class="cat">Electronics &gt; Cameras &amp; accessories &gt; Cameras · /catalog/3060</div>
-<div class="share warm">50.0% <small>有收藏 48 / 96</small></div>
-<div class="kv"><span>收藏总量</span><b>184</b><span>收藏中位 / 最高</span><b>2 / 29</b><span>≥5 / ≥10 / ≥30</span><b>10 / 5 / 0</b><span>最新上架</span><b>just now</b><span>有收藏价域</span><b>£6–£470</b><span>中位价</span><b>£35.00</b></div>
-<div class="band">领先价位带：<b>£20–49.99（20 件）</b>。建议 DIG 价位段：<b>£20–150（待定）</b>，旧 £50–300 作废。</div>
-<p class="note2">最高 29（Instax 胶片 £8）。旧 293 是老链接；新货热在 £20–50，£240–310 复古数码是旧货故事。</p></div>
-<div class="card"><h3>腰带</h3><div class="cat">Women &gt; Accessories &gt; Belts · /catalog/20</div>
-<div class="share warm">44.8% <small>有收藏 43 / 96</small></div>
-<div class="kv"><span>收藏总量</span><b>233</b><span>收藏中位 / 最高</span><b>2 / 32</b><span>≥5 / ≥10 / ≥30</span><b>13 / 10 / 1</b><span>最新上架</span><b>2 days ago</b><span>有收藏价域</span><b>£1–£200</b><span>中位价</span><b>£11.68</b></div>
-<div class="band">领先价位带：<b>&lt;£10 与 £10–19.99 并列（各 16 件）</b>。建议 DIG 价位段：<b>£5–60（待定）</b>。</div>
-<p class="note2"><b>最新上架 2 天前，新货流速慢，热度打折。</b>最高 32（Accessorize £5）。</p></div>
-<div class="card"><h3>智能手表</h3><div class="cat">Electronics &gt; Wearables &gt; Smartwatches · /catalog/3035</div>
-<div class="share warm">45.8% <small>有收藏 44 / 96</small></div>
-<div class="kv"><span>收藏总量</span><b>134</b><span>收藏中位 / 最高</span><b>1.5 / 21</b><span>≥5 / ≥10 / ≥30</span><b>8 / 4 / 0</b><span>最新上架</span><b>a minute ago</b><span>有收藏价域</span><b>£4–£325</b><span>中位价</span><b>£47.50</b></div>
-<div class="band">领先价位带：<b>&lt;£10 与 £50–99.99 并列（各 12 件）</b>。建议 DIG 价位段：<b>£10–200（待定）</b>——双峰。</div>
-<p class="note2">最高 21（Erun £6）。双峰分布：廉价表一簇，Apple / Garmin £50–100 一簇。</p></div>
-</div>
-
-<div class="tier"><h2>温弱 · 4 类</h2><p>有收藏占比 24.0%–39.6%</p></div>
-<div class="grid">
+<div class="share mild">46.9% <small>有收藏 45 / 96</small></div>
+<div class="kv"><span>收藏总量</span><b>273</b><span>平均</span><b>2.84</b><span>年龄跨度</span><b>1 分钟–2 天</b><span>建议 DIG 价位段</span><b>£10–100（待定，v2）</b></div>
+<div class="band">&lt;1 小时：2/7（28.6%），平均 0.43；1–24 小时：无商品；&gt;24 小时：<b>3/5（60%），平均 13.0</b>。</div>
+<p class="note2">&gt;24 小时带 5 件收藏 46 / 0 / 0 / 9 / 10——<b>旧货攒的，原始占比被年龄膨大</b>；v2 的 95 收藏 D&amp;G 鲸鱼件已离页。</p></div>
 <div class="card"><h3>单肩包</h3><div class="cat">Women &gt; Bags &gt; Shoulder bags · /catalog/158</div>
-<div class="share mild">39.6% <small>有收藏 38 / 96</small></div>
-<div class="kv"><span>收藏总量</span><b>125</b><span>收藏中位 / 最高</span><b>1 / 20</b><span>≥5 / ≥10 / ≥30</span><b>6 / 4 / 0</b><span>最新上架</span><b>a minute ago</b><span>有收藏价域</span><b>£3–£215</b><span>中位价</span><b>£24.90</b></div>
-<div class="band">领先价位带：<b>£20–49.99（11 件）</b>。建议 DIG 价位段：<b>£20–50（待定）</b>。</div>
-<p class="note2">最高 20（HOBO £28.03）。旧 208 是老链接；新货最高仅 20，广而不深。</p></div>
-<div class="card"><h3>耳机</h3><div class="cat">Electronics &gt; Audio &gt; Headphones &amp; earbuds · /catalog/3678</div>
-<div class="share mild">26.0% <small>有收藏 25 / 96</small></div>
-<div class="kv"><span>收藏总量</span><b>72</b><span>收藏中位 / 最高</span><b>1 / 20</b><span>≥5 / ≥10 / ≥30</span><b>3 / 1 / 0</b><span>最新上架</span><b>a minute ago</b><span>有收藏价域</span><b>£2–£150</b><span>中位价</span><b>£13.99</b></div>
-<div class="band">领先价位带：<b>£10–19.99（9 件）</b>。建议 DIG 价位段：<b>£10–100（待定）</b>。</div>
-<p class="note2">最高 20（Jm28 £4）。旧“122 孤峰 + Loop 耳塞簇”在新货里不存在。</p></div>
-<div class="card"><h3>抱枕</h3><div class="cat">Home &gt; Textiles &gt; Cushions · /catalog/1974</div>
-<div class="share mild">24.0% <small>有收藏 23 / 96</small></div>
-<div class="kv"><span>收藏总量</span><b>81</b><span>收藏中位 / 最高</span><b>1 / 18</b><span>≥5 / ≥10 / ≥30</span><b>3 / 3 / 0</b><span>最新上架</span><b>just now</b><span>有收藏价域</span><b>£2–£36</b><span>中位价</span><b>£8.00</b></div>
-<div class="band">领先价位带：<b>&lt;£10（13 件）</b>。建议 DIG 价位段：<b>£5–40（待定）</b>。</div>
-<p class="note2">最高 18（Dunelm £15.98、Vintage £8.50 两件）。</p></div>
-<div class="card"><h3>积木</h3><div class="cat">Kids &gt; Toys &gt; Blocks &amp; building toys · /catalog/1767</div>
-<div class="share mild">24.0% <small>有收藏 23 / 96</small></div>
-<div class="kv"><span>收藏总量</span><b>35</b><span>收藏中位 / 最高</span><b>1 / 5</b><span>≥5 / ≥10 / ≥30</span><b>1 / 0 / 0</b><span>最新上架</span><b>just now</b><span>有收藏价域</span><b>£1–£325</b><span>中位价</span><b>£14.00</b></div>
-<div class="band">领先价位带：<b>&lt;£10（9 件）</b>。建议 DIG 价位段：<b>£5–35（待定）</b>。</div>
-<p class="note2">最高 5（Harry Potter Hagrid £12.99）。新货最高仅 5，热度很浅；大套装 / 人仔的热在旧货。</p></div>
+<div class="share mild">42.7% <small>有收藏 41 / 96</small></div>
+<div class="kv"><span>收藏总量</span><b>156</b><span>平均</span><b>1.63</b><span>年龄跨度</span><b>刚上架–2 天（双峰）</b><span>建议 DIG 价位段</span><b>£20–50（待定，v2）</b></div>
+<div class="band">&lt;1 小时：2/8（25%），平均 0.63；1–24 小时：无商品；&gt;24 小时：<b>3/4（75%），平均 3.25</b>。</div>
+<p class="note2">旧货驱动；新货最高仅 20（v2）。</p></div>
+<div class="card"><h3>靠垫</h3><div class="cat">Home &gt; Textiles &gt; Cushions · /catalog/1974</div>
+<div class="share mild">21.9% <small>有收藏 21 / 96</small></div>
+<div class="kv"><span>收藏总量</span><b>56</b><span>平均</span><b>0.58</b><span>年龄跨度</span><b>刚上架–18 分钟（整页 &lt;1 小时）</b><span>建议 DIG 价位段</span><b>£5–40（待定，v2）</b></div>
+<div class="band">&lt;1 小时：2/12（16.7%），平均 1.42；其余两带无商品。</div>
+<p class="note2">一件 16 分钟内得 16 收藏，拉高平均；页面太新，原始占比难量。</p></div>
+<div class="card"><h3>上衣</h3><div class="cat">Women &gt; Clothing &gt; Tops &amp; t-shirts · /catalog/12</div>
+<div class="share mild">49.0% <small>有收藏 47 / 96</small></div>
+<div class="kv"><span>收藏总量</span><b>241</b><span>平均</span><b>2.51</b><span>年龄跨度</span><b>9 分钟–1 周（多半 &gt;24 小时）</b><span>建议 DIG 价位段</span><b>£5–30（待定，v2）</b></div>
+<div class="band">&lt;1 小时：0/1；1–24 小时：0/1；&gt;24 小时：5/10（50%），平均 2.2。</div>
+<p class="note2"><b>原始 49% 几乎全靠旧品；唯一真正新鲜的第 1 位（9 分钟）0 收藏——年龄膨大最明显的例子。</b>总量 534→241，鲸鱼件 87 / 76 / 59 离页。</p></div>
+<div class="card"><h3>牛仔裤</h3><div class="cat">Women &gt; Clothing &gt; Jeans · /catalog/183</div>
+<div class="share mild">50.0% <small>有收藏 48 / 96</small></div>
+<div class="kv"><span>收藏总量</span><b>212</b><span>平均</span><b>2.21</b><span>年龄跨度</span><b>30 分钟–6 天（多为旧物）</b><span>建议 DIG 价位段</span><b>£5–65（待定，v2）</b></div>
+<div class="band">&lt;1 小时：1/1（100%），平均 4.0（n=1）；1–24 小时：无商品；&gt;24 小时：<b>3/11（27.3%），平均 0.91</b>。</div>
+<p class="note2"><b>&gt;24 小时带本身也冷。</b>总量 424→212，鲸鱼件 85 / 59 离页。偏重，释放注意重量。</p></div>
 </div>
 
-<div class="tier"><h2>冷 · 3 类</h2><p>有收藏占比 ≤20.0%，建议不加</p></div>
+<div class="tier"><h2>冷 · 3 类</h2><p>同龄段比较也冷，建议不加</p></div>
 <div class="grid">
-<div class="card"><h3>圣诞树装饰</h3><div class="cat">Home &gt; Celebrations &amp; holidays &gt; Tree decorations · /catalog/2925</div>
-<div class="share cold">20.0% <small>有收藏 19 / 95</small></div>
-<div class="kv"><span>收藏总量</span><b>27</b><span>收藏中位 / 最高</span><b>1 / 4</b><span>≥5 / ≥10 / ≥30</span><b>0 / 0 / 0</b><span>最新上架</span><b>just now</b><span>有收藏价域</span><b>£3–£30</b><span>中位价</span><b>£5.00</b></div>
-<div class="band">领先价位带：<b>&lt;£10（14 件）</b>。建议 DIG 价位段：<b>£5–30（待定）</b>。</div>
-<p class="note2">无一件 ≥5 收藏。12 月季节性，热度仍冷。</p></div>
 <div class="card"><h3>黑胶</h3><div class="cat">Books &amp; Media &gt; Music &gt; Vinyl records · /catalog/3041</div>
-<div class="share cold">14.6% <small>有收藏 14 / 96</small></div>
-<div class="kv"><span>收藏总量</span><b>39</b><span>收藏中位 / 最高</span><b>1 / 19</b><span>≥5 / ≥10 / ≥30</span><b>2 / 1 / 0</b><span>最新上架</span><b>just now</b><span>有收藏价域</span><b>£2.40–£23</b><span>中位价</span><b>£16.75</b></div>
-<div class="band">领先价位带：<b>£10–19.99（6 件）</b>。建议 DIG 价位段：<b>£10–30（待定）</b>。</div>
-<p class="note2">最高 19（Dolly Parton £21.80）。首件 1 分钟内下架，收藏数分钟级变动。</p></div>
+<div class="share cold">39.6% <small>有收藏 38 / 96</small></div>
+<div class="kv"><span>收藏总量</span><b>132</b><span>平均</span><b>1.38</b><span>年龄跨度</span><b>刚上架–2 天</b><span>建议 DIG 价位段</span><b>£10–30（待定，v2）</b></div>
+<div class="band">&lt;1 小时：<b>1/9（11.1%），平均 0.11</b>；1–24 小时：无商品；&gt;24 小时：1/3（33.3%），平均 0.33。</div>
+<p class="note2">原始占比从 v2 的 14.6% 跳到 39.6% 是旧件轮换，不是新货需求。第 94 位标示「Bumped」；剔除 3 件错分类后 35/93、131。</p></div>
+<div class="card"><h3>圣诞树装饰</h3><div class="cat">Home &gt; Celebrations &amp; holidays &gt; Tree decorations · /catalog/2925</div>
+<div class="share cold">25.0% <small>有收藏 24 / 96</small></div>
+<div class="kv"><span>收藏总量</span><b>57</b><span>平均</span><b>0.59</b><span>年龄跨度</span><b>—（抽样不完整）</b><span>建议 DIG 价位段</span><b>£5–30（待定，v2）</b></div>
+<div class="band">&lt;1 小时：<b>0/5（仅 5 件）</b>；1–24 小时与 &gt;24 小时：未知（不补编）。</div>
+<p class="note2">12:15 GMT 开第 40 位遇 Vinted 限流，按规则停下、冷却 120 秒；第 40 位之后年龄未知。12 月季节性，仍冷。</p></div>
 <div class="card"><h3>男运动鞋</h3><div class="cat">Men &gt; Shoes &gt; Sports shoes · /catalog/1452</div>
-<div class="share cold">13.7% <small>有收藏 13 / 95</small></div>
-<div class="kv"><span>收藏总量</span><b>38</b><span>收藏中位 / 最高</span><b>2 / 8</b><span>≥5 / ≥10 / ≥30</span><b>4 / 0 / 0</b><span>最新上架</span><b>just now</b><span>有收藏价域</span><b>£17.90–£85</b><span>中位价</span><b>£46.71</b></div>
-<div class="band">领先价位带：<b>£50–99.99（6 件）</b>。建议：<b>不加</b>。</div>
-<p class="note2">最高 8（Nike KD6 £58.39）。新旧两版方法都冷。</p></div>
+<div class="share cold">14.6% <small>有收藏 14 / 96</small></div>
+<div class="kv"><span>收藏总量</span><b>30</b><span>平均</span><b>0.31</b><span>年龄跨度</span><b>刚上架–2 天</b><span>建议</span><b>不加</b></div>
+<div class="band">&lt;1 小时：1/7（14.3%），平均 0.29；1–24 小时：0/1；&gt;24 小时：0/3。</div>
+<p class="note2"><b>各带皆冷，是真正需求低。</b>第 8 位详情页 404（上架后数分钟内下架 / 售出），年龄缺失，不臆测。</p></div>
 </div>
 
-<div class="tier"><h2>价位段汇总</h2></div>
+<div class="tier"><h2>价位段汇总（v2 数据，v3 未重算，DIG 实测为准）</h2></div>
 <table>
 <tr><th>领先价位带</th><th>类目</th></tr>
 <tr><td>&lt;£10</td><td>上衣（35/50）、网球（19/56）、牛仔裤（16/44）、抱枕（13/23）、积木（9/23）、圣诞树装饰（14/19）</td></tr>
@@ -196,8 +195,8 @@ a{color:#2563EB}
 </table>
 
 <footer>
-<p>来源：Vinted UK（vinted.co.uk）最新上架排序第 1 页，2026-12-05 11:40–11:47 GMT 只读扫描，未登录、未购买、无 429 / Cloudflare。收藏数是即时变动值（黑胶首件 1 分钟内下架；耳机首件卡片 0、1 分钟后详情页 2），单次快照，档位是方向性的，DIG 跑起来后的出单才是真验证。网球页混入少量非网球商品，已按页面实际显示计入。太阳镜与腰带最新上架为 2 天前，其余 13 类最新上架均在 12 分钟内。</p>
-<p>完整数据（含 536 条原始有收藏记录与核验过程）：daily/2026-12-05/official-tree-heat-check-v2.md。旧版 v1（Relevance 前 10 方法）已作废，不再作为决策依据。</p>
+<p>来源：Vinted UK（vinted.co.uk）最新上架排序第 1 页 + 每类 12 件详情页抽样，2026-12-05 11:53–12:22 GMT 只读扫描，未登录、未购买；目录 API 试一次失败（法文 404），全程网站 UI；圣诞树装饰在 12:15 GMT 遇一次 Vinted 限流，按规则停下、冷却 120 秒。收藏数是即时变动值，单次快照，档位是方向性的，DIG 跑起来后的出单才是真验证。网球页混入少量非网球商品（已剔除重算）；黑胶页混入 3 件错分类（已剔除重算）。</p>
+<p>完整数据与核验过程：daily/2026-12-05/official-tree-heat-check-v3.md。v2（原始收藏占比）已作废，不再作为决策依据；v1（Relevance 前 10 方法）更早作废。</p>
 </footer>
 </div>
 </body>
